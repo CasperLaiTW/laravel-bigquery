@@ -58,7 +58,7 @@ class Connection extends BaseConnection
     /**
      * @throws Exception
      */
-    public function select($query, $bindings = [], $useReadPdo = true): array
+    public function select($query, $bindings = [], $useReadPdo = true, array $fetchUsing = []): array
     {
         $res = $this->runQuery($query, $bindings);
         return (new ParseValue($res->info()))->getRows();
